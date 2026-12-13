@@ -33,3 +33,9 @@ lostlink-data.ser
 # IDE files
 .vscode/
 .idea/
+# Files created by the new features
+out-test/
+lostlink-data.ser.bak
+lostlink-data.ser.corrupt-*
+lostlink-*.csv
+lostlink-*.csv.rejected.csv
