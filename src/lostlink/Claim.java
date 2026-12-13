@@ -8,11 +8,17 @@ public class Claim implements Serializable, Comparable<Claim> {
     public enum Status { PENDING, APPROVED, REJECTED }
     private final String id, itemId, claimantId, proof;
     private final LocalDateTime submittedAt;
-    private Status status;
+    private volatile Status status;
 
     public Claim(String id, String itemId, String claimantId, String proof) {
         this.id=id; this.itemId=itemId; this.claimantId=claimantId; this.proof=proof;
         this.submittedAt=LocalDateTime.now(); this.status=Status.PENDING;
+    }
+    /** Used when claims are loaded from CSV or MySQL and must keep their original time and status. */
+    public Claim(String id, String itemId, String claimantId, String proof,
+                 LocalDateTime submittedAt, Status status) {
+        this.id=id; this.itemId=itemId; this.claimantId=claimantId; this.proof=proof;
+        this.submittedAt=submittedAt; this.status=status;
     }
     public String getId(){return id;}
     public String getItemId(){return itemId;}

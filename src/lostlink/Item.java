@@ -9,10 +9,12 @@ public class Item implements Serializable, Comparable<Item> {
     public enum Type { LOST, FOUND }
     public enum Status { OPEN, CLAIMED, RETURNED }
 
-    private final String id, ownerId, name, category, description, location;
-    private final LocalDate date;
+    // Fields that can be edited are volatile so the background matching thread always sees fresh values.
+    private final String id, ownerId;
+    private volatile String name, category, description, location;
+    private volatile LocalDate date;
     private final Type type;
-    private Status status;
+    private volatile Status status;
 
     public Item(String id, String ownerId, String name, String category,
                 String description, String location, LocalDate date, Type type) {
@@ -30,6 +32,15 @@ public class Item implements Serializable, Comparable<Item> {
     public Type getType(){ return type; }
     public Status getStatus(){ return status; }
     public void setStatus(Status status){ this.status=status; }
+
+    /**
+     * Changes the editable details of this report.
+     * Call it through DataStore.updateItem(...) so the date-based indexes stay correct.
+     */
+    void update(String name, String category, String description, String location, LocalDate date) {
+        this.name=name; this.category=category; this.description=description;
+        this.location=location; this.date=date;
+    }
 
     public boolean matches(Item other) {
         if (other == null || type == other.type || status != Status.OPEN || other.status != Status.OPEN) return false;
