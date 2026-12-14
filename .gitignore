@@ -39,3 +39,9 @@ lostlink-data.ser.bak
 lostlink-data.ser.corrupt-*
 lostlink-*.csv
 lostlink-*.csv.rejected.csv
+<<<<<<< HEAD
+=======
+# Generated test data
+test-*.csv
+test-*.csv.rejected.csv
+>>>>>>> 17c1b552459160955a29744d06b92e0a61f61ce4
